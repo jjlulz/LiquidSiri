@@ -1,5 +1,6 @@
 #import <UIKit/UIKit.h>
 #import "IOS12Compat.h"
+#import "Shared/LGLiveBackdropView.h"
 
 #import <AVFoundation/AVFoundation.h>
 #import <Accelerate/Accelerate.h>
