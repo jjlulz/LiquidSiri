@@ -10,9 +10,6 @@ typedef NS_ENUM(NSInteger, LGUpdateGroup) { LGUpdateGroupAll = 0 };
 - (void)updateOrigin;
 - (void)scheduleDraw;
 @end
-@interface LGLiveBackdropView : UIView
-- (instancetype)initWithFrame:(CGRect)frame groupName:(NSString *)groupName filterType:(NSString *)filterType;
-@end
 @interface WaveManager : NSObject
 @property(nonatomic,assign) CGFloat power;
 + (instancetype)shared;
