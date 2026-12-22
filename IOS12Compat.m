@@ -1,3 +1,4 @@
+#import "Shared/LGLiveBackdropView.h"
 #import "IOS12Compat.h"
 
 @implementation LiquidGlassView {
