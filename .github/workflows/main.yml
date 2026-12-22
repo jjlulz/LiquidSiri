@@ -1,0 +1,75 @@
+
+name: Build LiquidSiri
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Debian Package
+    runs-on: macos-26
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          brew install ldid dpkg xz
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+
+          mkdir -p "$HOME/theos/sdks"
+
+          git clone https://github.com/theos/sdks.git "$HOME/theos/sdks-temp"
+
+          cp -R "$HOME/theos/sdks-temp/." "$HOME/theos/sdks/"
+
+          rm -rf "$HOME/theos/sdks-temp"
+
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Clean previous builds
+        run: |
+          export THEOS="$HOME/theos"
+          make clean
+
+      - name: Build LiquidSiri Debian package
+        run: |
+          export THEOS="$HOME/theos"
+
+          make package FINALPACKAGE=1
+
+      - name: Find and prepare Debian package
+        run: |
+          mkdir -p artifacts
+
+          echo "Searching for Debian packages..."
+
+          find . -type f -name "*.deb" -not -path "./.git/*" -print
+
+          PACKAGE=$(find . -type f -name "*.deb" -not -path "./.git/*" -print -quit)
+
+          if [ -z "$PACKAGE" ]; then
+            echo "ERROR: No Debian package was generated."
+            echo "Build directory contents:"
+            find .theos -maxdepth 4 -type f -print || true
+            exit 1
+          fi
+
+          cp "$PACKAGE" artifacts/CC26-iOS12.deb
+
+          echo "Package ready:"
+          ls -lh artifacts/
+
+      - name: Upload Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiquidSiri
+          path: artifacts/LiquidSiri.deb
+          if-no-files-found: error
+          retention-days: 14
