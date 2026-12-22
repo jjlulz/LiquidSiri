@@ -1,0 +1,9 @@
+Package: com.yourcompany.liquidsiri
+Name: LiquidSiri
+Depends: mobilesubstrate, preferenceloader
+Version: 1.2.0-ios12
+Architecture: iphoneos-arm
+Description: Make your Siri look smart with Liquid Glass! iOS 12.0 compatible UIKit fallback build. Original SwiftUI/Metal renderer is replaced with a lightweight UIKit glass effect for iOS 12 stability.
+Maintainer: Thijs mussig
+Author: Thijs mussig
+Section: Tweaks
