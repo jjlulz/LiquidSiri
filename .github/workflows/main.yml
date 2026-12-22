@@ -61,7 +61,7 @@ jobs:
             exit 1
           fi
 
-          cp "$PACKAGE" artifacts/CC26-iOS12.deb
+          cp "$PACKAGE" artifacts/LiquidSiri.deb
 
           echo "Package ready:"
           ls -lh artifacts/
