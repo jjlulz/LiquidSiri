@@ -1,3 +1,4 @@
+#import "Shared/LGLiveBackdropView.h"
 #import <UIKit/UIKit.h>
 
 typedef NS_ENUM(NSInteger, LGUpdateGroup) { LGUpdateGroupAll = 0 };
