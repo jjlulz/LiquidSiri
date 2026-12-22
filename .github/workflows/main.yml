@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     name: Build Debian Package
-    runs-on: ubuntu-latest
+    runs-on: macos-13
 
     steps:
       - name: Check out source
