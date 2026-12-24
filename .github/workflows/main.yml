@@ -30,6 +30,14 @@ jobs:
         run: |
           export THEOS="$HOME/theos"
           make clean
+      - name: Fix deprecated SDK module map
+      run: |
+        SDK="$HOME/theos/sdks/iPhoneOS12.4.sdk"
+        if [ -f "$SDK/usr/include/mach-o/module.map" ]; then
+        mv "$SDK/usr/include/mach-o/module.map" \
+           "$SDK/usr/include/mach-o/module.modulemap"
+      fi
+
       - name: Build LiquidSiri Debian package
         run: |
           export THEOS="$HOME/theos"
