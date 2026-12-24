@@ -1053,9 +1053,6 @@ static void sendPowerToSpringBoard(float level) {
                                                              groupName:@"dylv.liquidglass.siriresponse"
                                                             filterType:@"dylv.liquidglass.banner"];
         self.lgLiveBackdrop.layer.cornerRadius = cornerRad;
-        if (@available(iOS 13.0, *)) {
-            self.lgLiveBackdrop.layer.cornerCurve = kCACornerCurveContinuous;
-        }
         self.lgLiveBackdrop.layer.masksToBounds = YES;
         self.lgLiveBackdrop.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
         [self insertSubview:self.lgLiveBackdrop atIndex:0];
