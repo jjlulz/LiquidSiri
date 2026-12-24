@@ -38,11 +38,11 @@ jobs:
           export THEOS="$HOME/theos"
           make clean
 
-- name: Check installed iOS SDKs
-  run: |
-    echo "THEOS=$THEOS"
-    ls -la "$THEOS/sdks"
-    find "$THEOS/sdks" -maxdepth 1 -name 'iPhoneOS*.sdk' -print
+     - name: Check installed iOS SDKs
+      run: |
+        echo "THEOS=$THEOS"
+        ls -la "$THEOS/sdks"
+        find "$THEOS/sdks" -maxdepth 1 -name 'iPhoneOS*.sdk' -print
      
       - name: Build LiquidSiri Debian package
         run: |
