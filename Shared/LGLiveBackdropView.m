@@ -495,7 +495,11 @@ static const CGFloat kLGSpecularBrightBoostOpacity = 0.70;
     for (CALayer *mask in @[_specularMask, _specularBoostMask]) {
         mask.frame = self.bounds;
         mask.cornerRadius = self.layer.cornerRadius;
-        mask.cornerCurve = self.layer.cornerCurve;
+        // CALayer.cornerCurve was introduced in iOS 13. Keep the iOS 12
+        // default curve while preserving continuous corners on newer systems.
+        if (@available(iOS 13.0, *)) {
+            mask.cornerCurve = self.layer.cornerCurve;
+        }
         mask.borderWidth = 0.75;
     }
     [CATransaction commit];
@@ -636,7 +640,9 @@ void LGInjectGlassIntoMaterialGroupType(UIView *mat, const void *assocKey,
         [glass updateSpecular];
         [glass applyFilters];
     }
-    glass.layer.cornerCurve   = kCACornerCurveContinuous;
+    if (@available(iOS 13.0, *)) {
+        glass.layer.cornerCurve = kCACornerCurveContinuous;
+    }
     glass.layer.masksToBounds = YES;
 
     objc_setAssociatedObject(glass, kLGOutsetKey, [NSValue valueWithUIEdgeInsets:outset],
