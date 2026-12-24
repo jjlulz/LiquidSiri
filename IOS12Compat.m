@@ -1,6 +1,17 @@
 #import "Shared/LGLiveBackdropView.h"
 #import "IOS12Compat.h"
 
+// Minimal logger for this reduced iOS 12 build. The full shared-support
+// logging implementation is not part of the current Makefile source list.
+void LGLog(NSString *format, ...) {
+    if (!format) return;
+    va_list args;
+    va_start(args, format);
+    NSString *message = [[NSString alloc] initWithFormat:format arguments:args];
+    va_end(args);
+    NSLog(@"[LiquidSiri] %@", message);
+}
+
 @implementation LiquidGlassView {
     UIVisualEffectView *_blurView;
     CAGradientLayer *_shine;
