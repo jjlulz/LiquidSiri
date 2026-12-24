@@ -32,13 +32,6 @@
 - (void)scheduleDraw { [self setNeedsLayout]; }
 @end
 
-@implementation LGLiveBackdropView
-- (instancetype)initWithFrame:(CGRect)frame groupName:(NSString *)groupName filterType:(NSString *)filterType {
-    if ((self=[super initWithFrame:frame])) { self.backgroundColor=[UIColor colorWithWhite:0.12 alpha:0.18]; self.opaque=NO; self.layer.cornerRadius=22; self.layer.borderWidth=1; self.layer.borderColor=[UIColor colorWithWhite:1 alpha:0.15].CGColor; }
-    return self;
-}
-@end
-
 @interface LGCompatWaveView : UIView
 @property(nonatomic,assign) CGFloat power;
 @end
