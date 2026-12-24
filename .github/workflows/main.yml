@@ -1,77 +1,54 @@
-
 name: Build LiquidSiri
-
 on:
   push:
   pull_request:
   workflow_dispatch:
-
 jobs:
   build:
     name: Build Debian Package
     runs-on: macos-15
-
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Install dependencies
         run: |
           brew install ldid dpkg xz
-
       - name: Install Theos
         run: |
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
-
           mkdir -p "$HOME/theos/sdks"
-
           git clone https://github.com/theos/sdks.git "$HOME/theos/sdks-temp"
-
           cp -R "$HOME/theos/sdks-temp/." "$HOME/theos/sdks/"
-
           rm -rf "$HOME/theos/sdks-temp"
-
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
-
+      - name: Check installed iOS SDKs
+        run: |
+          echo "Installed SDKs:"
+          ls -la "$HOME/theos/sdks"
+          find "$HOME/theos/sdks" -maxdepth 1 -name 'iPhoneOS*.sdk' -print
       - name: Clean previous builds
         run: |
           export THEOS="$HOME/theos"
           make clean
-
-     - name: Check installed iOS SDKs
-      run: |
-        echo "THEOS=$THEOS"
-        ls -la "$THEOS/sdks"
-        find "$THEOS/sdks" -maxdepth 1 -name 'iPhoneOS*.sdk' -print
-     
       - name: Build LiquidSiri Debian package
         run: |
           export THEOS="$HOME/theos"
-
           make package FINALPACKAGE=1
-
       - name: Find and prepare Debian package
         run: |
           mkdir -p artifacts
-
           echo "Searching for Debian packages..."
-
           find . -type f -name "*.deb" -not -path "./.git/*" -print
-
           PACKAGE=$(find . -type f -name "*.deb" -not -path "./.git/*" -print -quit)
-
           if [ -z "$PACKAGE" ]; then
             echo "ERROR: No Debian package was generated."
             echo "Build directory contents:"
             find .theos -maxdepth 4 -type f -print || true
             exit 1
           fi
-
           cp "$PACKAGE" artifacts/LiquidSiri.deb
-
           echo "Package ready:"
           ls -lh artifacts/
-
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
         with:
